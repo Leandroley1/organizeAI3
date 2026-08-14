@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "nome": "João Silva",
+    "email": "joao@email.com",
+    "senha": "$2a$10$buiQK6OCPvCkI7UuqNPLZeyQbFEsNoIbEFNlEliJzikXeEMldOz2."
+  },
+  {
+    "id": 2,
+    "nome": "Maria Oliveira",
+    "email": "maria@email.com",
+    "senha": "$2a$10$buiQK6OCPvCkI7UuqNPLZeyQbFEsNoIbEFNlEliJzikXeEMldOz2."
+  },
+  {
+    "id": 3,
+    "nome": "Admin",
+    "email": "admin@email.com",
+    "senha": "$2a$10$buiQK6OCPvCkI7UuqNPLZeyQbFEsNoIbEFNlEliJzikXeEMldOz2."
+  },
+  {
+    "id": 4,
+    "nome": "Flavio",
+    "email": "FlavinMatador@gmail.com",
+    "senha": "$2a$10$2bVsyKxQlJut1/M3pZuh5OWByoHS9uKrPCOsdYwsuKmDkztEcW0wC"
+  }
+]

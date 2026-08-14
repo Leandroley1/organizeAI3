@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrganizeAI - Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- ======================================== -->
+    <!-- CSS EMBUTIDO (TUDO AQUI) -->
+    <!-- ======================================== -->
+    <style>
+        /* ========================================
+           STYLE.CSS - OrganizeAI
+           Cores: azul, verde, cinza (organização)
+           ======================================== */
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --azul-escuro: #1A2B4C;
+            --azul-medio: #2C4A8C;
+            --azul-claro: #6C8EBF;
+            --verde-menta: #5CD6B5;
+            --verde-escuro: #3AA085;
+            --cinza-claro: #F0F4F8;
+            --cinza-medio: #B0C0D0;
+            --cinza-escuro: #5A6A7A;
+            --branco: #FFFFFF;
+            --preto: #1A1A2E;
+            --laranja: #F4A460;
+            --vermelho: #E55A5A;
+            --fonte: 'Inter', sans-serif;
+            --radius: 12px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: var(--fonte);
+            background: var(--cinza-claro);
+            color: var(--preto);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== GRADIENTE ===== */
+        .gradient {
+            color: var(--azul-medio);
+            font-weight: 700;
+        }
+
+        /* ===== BOTÕES ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--azul-medio), var(--verde-menta));
+            color: var(--branco);
+            box-shadow: 0 4px 15px rgba(44,74,140,0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(44,74,140,0.4);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--azul-medio);
+            border: 2px solid var(--azul-medio);
+        }
+        .btn-outline:hover {
+            background: var(--azul-medio);
+            color: var(--branco);
+        }
+        .btn-sm { padding: 8px 18px; font-size: 0.8rem; }
+        .btn-block { width: 100%; justify-content: center; }
+
+        /* ===== EFEITO NO LOGO ===== */
+        .logo {
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-block;
+            border-radius: 8px;
+            padding: 4px 8px;
+            text-decoration: none;
+        }
+        .logo:active {
+            animation: pulseLogo 0.4s ease;
+        }
+        @keyframes pulseLogo {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); box-shadow: 0 0 20px rgba(44,74,140,0.3); }
+            100% { transform: scale(1); }
+        }
+
+        /* ===== MODAL OVERLAY ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-overlay.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-box {
+            background: var(--branco);
+            max-width: 420px;
+            width: 100%;
+            padding: 32px 28px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-box .modal-close {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 1.8rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--cinza-escuro);
+            transition: var(--transition);
+        }
+        .modal-box .modal-close:hover {
+            color: var(--preto);
+            transform: rotate(90deg);
+        }
+        .modal-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--azul-escuro);
+        }
+        .modal-box h2 i {
+            color: var(--azul-medio);
+            margin-right: 8px;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: var(--branco);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 0;
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--azul-escuro);
+        }
+        .logo i { color: var(--azul-medio); }
+        .logo .highlight { color: var(--verde-menta); }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            color: var(--cinza-escuro);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a:hover { color: var(--azul-medio); }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--verde-menta);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--azul-escuro);
+        }
+
+        /* ===== HERO ===== */
+        #hero {
+            padding: 60px 0 40px;
+            background: var(--branco);
+        }
+        .hero-flex {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-text { flex: 1; }
+        .hero-text .badge {
+            display: inline-block;
+            background: rgba(44,74,140,0.1);
+            color: var(--azul-medio);
+            padding: 4px 14px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .hero-text h1 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            color: var(--azul-escuro);
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--cinza-escuro);
+            max-width: 500px;
+            margin-bottom: 24px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        /* ===== SEÇÕES ===== */
+        section { padding: 60px 0; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .section-header .tag {
+            display: inline-block;
+            background: rgba(44,74,140,0.08);
+            color: var(--azul-medio);
+            padding: 4px 16px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .section-header h2 {
+            font-size: 2rem;
+            color: var(--azul-escuro);
+        }
+        .section-header p {
+            color: var(--cinza-escuro);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        .card-metric {
+            background: var(--branco);
+            padding: 24px 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+        }
+        .card-metric:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+        .card-metric i {
+            font-size: 2rem;
+            color: var(--azul-medio);
+            margin-bottom: 8px;
+        }
+        .card-metric .value {
+            display: block;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--azul-escuro);
+        }
+        .card-metric p {
+            color: var(--cinza-escuro);
+            font-weight: 500;
+        }
+
+        /* ===== IA ===== */
+        #ia { background: var(--branco); }
+        .ia-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .card-ia {
+            background: var(--cinza-claro);
+            padding: 28px 24px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--azul-medio);
+        }
+        .card-ia:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .card-ia .icon {
+            font-size: 2.2rem;
+            margin-bottom: 12px;
+        }
+        .card-ia .icon.purple { color: var(--azul-medio); }
+        .card-ia .icon.green { color: var(--verde-menta); }
+        .card-ia .icon.gold { color: var(--laranja); }
+        .card-ia h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--azul-escuro);
+        }
+        .card-ia p {
+            color: var(--cinza-escuro);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+        .ia-example {
+            background: var(--branco);
+            padding: 12px;
+            border-radius: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+        .tag-example {
+            background: var(--cinza-claro);
+            padding: 4px 12px;
+            border-radius: 50px;
+            color: var(--azul-escuro);
+        }
+        .tag-example.urgent { background: #FFE5E5; color: var(--vermelho); }
+        .tag-example.best { background: #E0F7F0; color: var(--verde-escuro); }
+        .tag-example.routine { background: #FFF3E0; color: var(--laranja); }
+
+        /* ===== KANBAN ===== */
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        .kanban-column {
+            background: var(--branco);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow);
+            min-height: 300px;
+        }
+        .column-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .column-header h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--azul-escuro);
+        }
+        .column-header .count {
+            background: var(--cinza-claro);
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--cinza-escuro);
+        }
+        .task-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+            min-height: 100px;
+        }
+        .task-card {
+            background: var(--cinza-claro);
+            padding: 12px 14px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .task-card:hover {
+            background: #E8EDF5;
+            transform: scale(1.02);
+        }
+        .task-title { font-weight: 500; font-size: 0.9rem; color: var(--azul-escuro); }
+        .task-priority {
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 2px 10px;
+            border-radius: 50px;
+        }
+        .task-priority.high { background: #FFE5E5; color: var(--vermelho); }
+        .task-priority.medium { background: #FFF3E0; color: var(--laranja); }
+        .task-priority.low { background: #E0F7F0; color: var(--verde-escuro); }
+        .task-card-info { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+        .task-remove {
+            background: transparent;
+            border: none;
+            color: var(--cinza-escuro);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-left: 8px;
+            transition: var(--transition);
+        }
+        .task-remove:hover {
+            background: var(--vermelho);
+            color: #fff;
+        }
+        .add-task { width: 100%; justify-content: center; }
+        .kanban-instruction {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--cinza-escuro);
+            font-size: 0.9rem;
+        }
+
+        /* ===== BACKLOG ===== */
+        .backlog-table-wrapper {
+            overflow-x: auto;
+            background: var(--branco);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 4px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        th {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            padding: 12px 16px;
+            text-align: left;
+        }
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--cinza-claro);
+            color: var(--preto);
+        }
+        tr:hover td { background: #F8FAFC; }
+        .badge-priority {
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        .badge-priority.alta { background: #FFE5E5; color: var(--vermelho); }
+        .badge-priority.media { background: #FFF3E0; color: var(--laranja); }
+        .badge-priority.baixa { background: #E0F7F0; color: var(--verde-escuro); }
+
+        /* ===== FORMULÁRIO ===== */
+        #contato { background: var(--branco); }
+        .form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--cinza-claro);
+            padding: 32px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        fieldset {
+            border: none;
+            padding: 0;
+        }
+        legend {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--azul-escuro);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 4px;
+            color: var(--azul-escuro);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #D0D8E0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        .form-group input:focus {
+            border-color: var(--azul-medio);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(44,74,140,0.1);
+        }
+        .checkbox-group {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            accent-color: var(--azul-medio);
+            cursor: pointer;
+        }
+        .checkbox-group label {
+            font-size: 0.9rem;
+            color: var(--cinza-escuro);
+            cursor: pointer;
+        }
+        .form-footer {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 0.9rem;
+            color: var(--cinza-escuro);
+        }
+        .form-footer a {
+            color: var(--azul-medio);
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .form-footer a:hover { text-decoration: underline; }
+
+        #loginAreaInline {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #D0D8E0;
+        }
+        #loginAreaInline h3 {
+            text-align: center;
+            margin-bottom: 16px;
+            color: var(--azul-escuro);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--azul-escuro);
+            color: var(--cinza-claro);
+            padding: 24px 0;
+        }
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-brand i {
+            color: var(--verde-menta);
+            font-size: 1.4rem;
+        }
+        .footer-brand span {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .footer-brand p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: var(--cinza-claro);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .footer-links a:hover { color: var(--verde-menta); }
+
+        /* ========================================
+           RESPONSIVIDADE
+           ======================================== */
+        @media (max-width: 992px) {
+            .hero-flex { flex-direction: column; text-align: center; }
+            .hero-text h1 { font-size: 2.2rem; }
+            .hero-text p { margin: 0 auto 20px; }
+            .hero-buttons { justify-content: center; }
+            .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
+            .ia-grid { grid-template-columns: 1fr 1fr; }
+            .kanban-board { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--branco);
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                gap: 12px;
+            }
+            .nav-links.open { display: flex; }
+            .menu-btn { display: block; }
+            .hero-text h1 { font-size: 1.8rem; }
+            .dashboard-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+            .ia-grid { grid-template-columns: 1fr; }
+            .form-wrapper { padding: 20px; }
+            .footer-flex { flex-direction: column; text-align: center; }
+            section { padding: 40px 0; }
+            .section-header h2 { font-size: 1.6rem; }
+        }
+        @media (max-width: 480px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .hero-buttons .btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header>
+        <div class="container header-flex">
+            <a href="#" class="logo" id="logoLink">
+                <i class="fas fa-brain"></i>
+                <span>Organize<span class="highlight">AI</span></span>
+            </a>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#dashboard">Dashboard</a></li>
+                    <li><a href="#ia">IA</a></li>
+                    <li><a href="#kanban">Kanban</a></li>
+                    <li><a href="#backlog">Backlog</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li><a href="#" class="btn btn-primary btn-sm" id="loginBtn">
+                        <i class="fas fa-user"></i> Entrar
+                    </a></li>
+                    <li><a href="#" class="btn btn-outline btn-sm" id="logoutBtn" style="display:none;">
+                        <i class="fas fa-sign-out-alt"></i> Sair
+                    </a></li>
+                </ul>
+                <button class="menu-btn" id="menuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== MODAL LOGIN ===== -->
+    <div class="modal-overlay" id="loginModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeLoginModal">&times;</button>
+            <h2><i class="fas fa-sign-in-alt"></i> Login</h2>
+            <form id="loginFormModal">
+                <div class="form-group">
+                    <label for="loginEmailModal">E-mail</label>
+                    <input type="email" id="loginEmailModal" placeholder="seu@email.com" value="joao@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="loginSenhaModal">Senha</label>
+                    <input type="password" id="loginSenhaModal" placeholder="••••••" value="123456">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+                <p class="form-footer">
+                    Não tem conta? <a href="#" id="showRegisterModal">Cadastre-se</a>
+                </p>
+                <div id="loginErrorModal" style="color:var(--vermelho);text-align:center;margin-top:10px;display:none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== MODAL CADASTRO ===== -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeRegisterModal">&times;</button>
+            <h2><i class="fas fa-user-plus"></i> Cadastro</h2>
+            <form id="registerFormModal">
+                <div class="form-group">
+                    <label for="registerNomeModal">Nome completo</label>
+                    <input type="text" id="registerNomeModal" placeholder="Seu nome" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmailModal">E-mail</label>
+                    <input type="email" id="registerEmailModal" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerSenhaModal">Senha (mín. 6)</label>
+                    <input type="password" id="registerSenhaModal" placeholder="••••••" minlength="6" required>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="consentimentoModal" required>
+                    <label for="consentimentoModal">
+                        <strong>Consentimento LGPD:</strong> Autorizo o tratamento dos meus dados.
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">
+                    <i class="fas fa-user-plus"></i> Criar conta
+                </button>
+                <p class="form-footer">
+                    Já tem conta? <a href="#" id="showLoginModal">Faça login</a>
+                </p>
+                <div id="registerErrorModal" style="color:var(--vermelho);text-align:center;margin-top:10px;display:none;"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== CONTEÚDO PRINCIPAL ===== -->
+    <main>
+        <!-- HERO -->
+        <section id="hero">
+            <div class="container hero-flex">
+                <div class="hero-text">
+                    <span class="badge"><i class="fas fa-sparkles"></i> Organização + IA</span>
+                    <h1>Transforme sua <br><span class="gradient">produtividade</span></h1>
+                    <p>Organize tarefas, priorize com inteligência e acompanhe seu progresso em tempo real.</p>
+                    <div class="hero-buttons">
+                        <a href="#dashboard" class="btn btn-primary">Começar agora</a>
+                        <a href="#ia" class="btn btn-outline">Saiba mais</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://placehold.co/500x400/1A2B4C/5CD6B5?text=OrganizeAI" alt="Dashboard ilustrativo">
+                </div>
+            </div>
+        </section>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tag"><i class="fas fa-chart-pie"></i> Métricas</span>
+                    <h2>Visão geral do <span class="gradient">seu progresso</span></h2>
+                </div>
+                <div class="dashboard-grid">
+                    <article class="card-metric">
+                        <i class="fas fa-check-circle"></i>
+                        <span class="value" id="taskDone">0</span>
+                        <p>Concluídas</p>
+                    </article>
+                    <article class="card-metric">
+                        <i class="fas fa-spinner"></i>
+                        <span class="value" id="taskDoing">0</span>
+                        <p>Em andamento</p>
+                    </article>
+                    <article class="card-metric">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span class="value" id="taskLate">0</span>
+                        <p>Atrasadas</p>
+                    </article>
+                    <article class="card-metric">
+                        <i class="fas fa-hourglass-half"></i>
+                        <span class="value" id="taskTotal">0</span>
+                        <p>Total de tarefas</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- IA -->
+        <section id="ia">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tag"><i class="fas fa-microchip"></i> Inteligência Artificial</span>
+                    <h2>Como a IA <span class="gradient">organiza suas tarefas</span></h2>
+                </div>
+                <div class="ia-grid">
+                    <article class="card-ia">
+                        <div class="icon purple"><i class="fas fa-tags"></i></div>
+                        <h3>Classificação automática</h3>
+                        <p>A IA categoriza tarefas em <strong>urgente, importante, rotineira</strong>.</p>
+                        <div class="ia-example">
+                            <span class="tag-example">"Entregar relatório"</span> → <span class="tag-example urgent">Urgente</span>
+                        </div>
+                    </article>
+                    <article class="card-ia">
+                        <div class="icon green"><i class="fas fa-clock"></i></div>
+                        <h3>Previsão de tempo</h3>
+                        <p>Sugere <strong>horários ideais</strong> para cada tipo de tarefa.</p>
+                        <div class="ia-example">
+                            <span class="tag-example">"Estudar capítulo 4"</span> → <span class="tag-example best">Melhor: 8h-10h</span>
+                        </div>
+                    </article>
+                    <article class="card-ia">
+                        <div class="icon gold"><i class="fas fa-users"></i></div>
+                        <h3>Recomendação de rotina</h3>
+                        <p>Agrupa perfis e <strong>sugere rotinas</strong> eficazes.</p>
+                        <div class="ia-example">
+                            <span class="tag-example">Perfil: Matutino</span> → <span class="tag-example routine">2h foco + pausas</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- KANBAN -->
+        <section id="kanban">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tag"><i class="fas fa-columns"></i> Quadro Kanban</span>
+                    <h2>Visualize seu <span class="gradient">fluxo de trabalho</span></h2>
+                </div>
+                <div class="kanban-board">
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3><i class="fas fa-circle" style="color:#6C8EBF;"></i> A Fazer</h3>
+                            <span class="count" id="todoCount">0</span>
+                        </div>
+                        <ul class="task-list" id="todoList"></ul>
+                        <button class="btn btn-outline btn-sm add-task" data-status="todo">
+                            <i class="fas fa-plus"></i> Adicionar tarefa
+                        </button>
+                    </div>
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3><i class="fas fa-circle" style="color:#F4A460;"></i> Fazendo</h3>
+                            <span class="count" id="doingCount">0</span>
+                        </div>
+                        <ul class="task-list" id="doingList"></ul>
+                        <button class="btn btn-outline btn-sm add-task" data-status="doing">
+                            <i class="fas fa-plus"></i> Adicionar tarefa
+                        </button>
+                    </div>
+                    <div class="kanban-column">
+                        <div class="column-header">
+                            <h3><i class="fas fa-circle" style="color:#5CD6B5;"></i> Concluído</h3>
+                            <span class="count" id="doneCount">0</span>
+                        </div>
+                        <ul class="task-list" id="doneList"></ul>
+                        <button class="btn btn-outline btn-sm add-task" data-status="done">
+                            <i class="fas fa-plus"></i> Adicionar tarefa
+                        </button>
+                    </div>
+                </div>
+                <div class="kanban-instruction">
+                    <p><i class="fas fa-mouse-pointer"></i> Clique nos cards para movê-los entre as colunas ou no <i class="fas fa-times"></i> para retirá-los do quadro.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BACKLOG -->
+        <section id="backlog">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tag"><i class="fas fa-list"></i> Backlog</span>
+                    <h2>Histórias de usuário <span class="gradient">priorizadas</span></h2>
+                </div>
+                <div class="backlog-table-wrapper">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>História</th><th>Épico</th><th>Prioridade</th><th>Status</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>US-01</strong></td><td>Criar conta com e-mail e senha</td><td>Auth</td><td><span class="badge-priority alta">Alta</span></td><td>✅ Concluído</td></tr>
+                            <tr><td><strong>US-02</strong></td><td>Fazer login no sistema</td><td>Auth</td><td><span class="badge-priority alta">Alta</span></td><td>✅ Concluído</td></tr>
+                            <tr><td><strong>US-03</strong></td><td>Adicionar tarefas com título e prioridade</td><td>Tarefas</td><td><span class="badge-priority alta">Alta</span></td><td>✅ Concluído</td></tr>
+                            <tr><td><strong>US-04</strong></td><td>Mover tarefas entre colunas</td><td>Tarefas</td><td><span class="badge-priority media">Média</span></td><td>✅ Concluído</td></tr>
+                            <tr><td><strong>US-05</strong></td><td>Classificação automática com IA</td><td>IA</td><td><span class="badge-priority media">Média</span></td><td>📋 Planejado</td></tr>
+                            <tr><td><strong>US-06</strong></td><td>Retirar tarefas do quadro</td><td>Tarefas</td><td><span class="badge-priority media">Média</span></td><td>✅ Concluído</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTATO -->
+        <section id="contato">
+            <div class="container">
+                <div class="section-header">
+                    <span class="tag"><i class="fas fa-shield-alt"></i> LGPD</span>
+                    <h2>Cadastre-se e <span class="gradient">gerencie seus dados</span></h2>
+                </div>
+                <div class="form-wrapper">
+                    <form id="registerForm" novalidate>
+                        <fieldset>
+                            <legend>Dados pessoais</legend>
+                            <div class="form-group">
+                                <label for="nome">Nome completo</label>
+                                <input type="text" id="nome" name="nome" placeholder="Seu nome" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">E-mail</label>
+                                <input type="email" id="email" name="email" placeholder="seu@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="senha">Senha (mín. 6)</label>
+                                <input type="password" id="senha" name="senha" placeholder="••••••" minlength="6" required>
+                            </div>
+                            <div class="form-group checkbox-group">
+                                <input type="checkbox" id="consentimento" name="consentimento" required>
+                                <label for="consentimento">
+                                    <strong>Consentimento LGPD:</strong> Autorizo o tratamento dos meus dados.
+                                </label>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-user-plus"></i> Criar conta
+                            </button>
+                            <p class="form-footer">
+                                Já tem conta? <a href="#" id="showLoginInline">Faça login</a>
+                            </p>
+                            <div id="registerErrorInline" style="color:var(--vermelho);text-align:center;margin-top:10px;display:none;"></div>
+                        </fieldset>
+                    </form>
+
+                    <div id="loginAreaInline" style="display:none;">
+                        <h3><i class="fas fa-sign-in-alt"></i> Login</h3>
+                        <form id="loginFormInline">
+                            <div class="form-group">
+                                <label for="loginEmailInline">E-mail</label>
+                                <input type="email" id="loginEmailInline" placeholder="seu@email.com" value="joao@email.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="loginSenhaInline">Senha</label>
+                                <input type="password" id="loginSenhaInline" placeholder="••••••" value="123456">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <i class="fas fa-sign-in-alt"></i> Entrar
+                            </button>
+                            <p class="form-footer">
+                                Não tem conta? <a href="#" id="showRegisterInline">Cadastre-se</a>
+                            </p>
+                            <div id="loginErrorInline" style="color:var(--vermelho);text-align:center;margin-top:10px;display:none;"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-flex">
+            <div class="footer-brand">
+                <i class="fas fa-brain"></i>
+                <span>OrganizeAI</span>
+                <p>© 2026 - Squad Inovação</p>
+            </div>
+            <ul class="footer-links">
+                <li><a href="#dashboard">Dashboard</a></li>
+                <li><a href="#ia">IA</a></li>
+                <li><a href="#kanban">Kanban</a></li>
+                <li><a href="#backlog">Backlog</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <!-- ======================================== -->
+    <!-- JAVASCRIPT EMBUTIDO (TUDO AQUI) -->
+    <!-- ======================================== -->
+    <script>
+        /**
+         * script.js - OrganizeAI
+         * Controle de modais, login, cadastro e Kanban
+         */
+
+        (function() {
+            'use strict';
+
+            const API_URL = '/api';
+
+            // ========================================
+            // EFEITO NO LOGO
+            // ========================================
+            document.getElementById('logoLink').addEventListener('click', function(e) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ========================================
+            // MODAIS
+            // ========================================
+
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            const loginBtn = document.getElementById('loginBtn');
+
+            loginBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                loginModal.classList.add('active');
+            });
+
+            document.getElementById('closeLoginModal').addEventListener('click', function() {
+                loginModal.classList.remove('active');
+            });
+            document.getElementById('closeRegisterModal').addEventListener('click', function() {
+                registerModal.classList.remove('active');
+            });
+
+            window.addEventListener('click', function(e) {
+                if (e.target === loginModal) loginModal.classList.remove('active');
+                if (e.target === registerModal) registerModal.classList.remove('active');
+            });
+
+            document.getElementById('showRegisterModal').addEventListener('click', function(e) {
+                e.preventDefault();
+                loginModal.classList.remove('active');
+                registerModal.classList.add('active');
+            });
+            document.getElementById('showLoginModal').addEventListener('click', function(e) {
+                e.preventDefault();
+                registerModal.classList.remove('active');
+                loginModal.classList.add('active');
+            });
+
+            // ========================================
+            // LOGIN E CADASTRO (MODAL)
+            // ========================================
+
+            document.getElementById('loginFormModal').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmailModal').value.trim();
+                const senha = document.getElementById('loginSenhaModal').value.trim();
+                const errorDiv = document.getElementById('loginErrorModal');
+                errorDiv.style.display = 'none';
+
+                if (!email || !senha) {
+                    errorDiv.textContent = 'Preencha todos os campos.';
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+
+                const ok = await fazerLogin(email, senha);
+                if (ok) {
+                    loginModal.classList.remove('active');
+                } else {
+                    errorDiv.textContent = 'E-mail ou senha inválidos.';
+                    errorDiv.style.display = 'block';
+                }
+            });
+
+            document.getElementById('registerFormModal').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const nome = document.getElementById('registerNomeModal').value.trim();
+                const email = document.getElementById('registerEmailModal').value.trim();
+                const senha = document.getElementById('registerSenhaModal').value.trim();
+                const consentimento = document.getElementById('consentimentoModal').checked;
+                const errorDiv = document.getElementById('registerErrorModal');
+                errorDiv.style.display = 'none';
+
+                if (!nome || !email || !senha || !consentimento) {
+                    errorDiv.textContent = 'Preencha todos os campos e aceite o consentimento LGPD.';
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+
+                const ok = await fazerCadastro(nome, email, senha);
+                if (ok) {
+                    registerModal.classList.remove('active');
+                    loginModal.classList.add('active');
+                    document.getElementById('loginEmailModal').value = email;
+                    document.getElementById('loginSenhaModal').value = '';
+                } else {
+                    errorDiv.textContent = 'Erro ao cadastrar. Tente novamente.';
+                    errorDiv.style.display = 'block';
+                }
+            });
+
+            // ========================================
+            // LOGIN E CADASTRO (INLINE)
+            // ========================================
+
+            document.getElementById('showLoginInline').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('registerForm').style.display = 'none';
+                document.getElementById('loginAreaInline').style.display = 'block';
+            });
+            document.getElementById('showRegisterInline').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('registerForm').style.display = 'block';
+                document.getElementById('loginAreaInline').style.display = 'none';
+            });
+
+            document.getElementById('registerForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const nome = document.getElementById('nome').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const senha = document.getElementById('senha').value.trim();
+                const consentimento = document.getElementById('consentimento').checked;
+                const errorDiv = document.getElementById('registerErrorInline');
+                errorDiv.style.display = 'none';
+
+                if (!nome || !email || !senha || !consentimento) {
+                    errorDiv.textContent = 'Preencha todos os campos e aceite o consentimento LGPD.';
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+
+                const ok = await fazerCadastro(nome, email, senha);
+                if (!ok) {
+                    errorDiv.textContent = 'Erro ao cadastrar. Verifique seus dados.';
+                    errorDiv.style.display = 'block';
+                }
+            });
+
+            document.getElementById('loginFormInline').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const email = document.getElementById('loginEmailInline').value.trim();
+                const senha = document.getElementById('loginSenhaInline').value.trim();
+                const errorDiv = document.getElementById('loginErrorInline');
+                errorDiv.style.display = 'none';
+
+                if (!email || !senha) {
+                    errorDiv.textContent = 'Preencha todos os campos.';
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+
+                const ok = await fazerLogin(email, senha);
+                if (!ok) {
+                    errorDiv.textContent = 'E-mail ou senha inválidos.';
+                    errorDiv.style.display = 'block';
+                }
+            });
+
+            // ========================================
+            // FUNÇÕES DE AUTENTICAÇÃO
+            // ========================================
+
+            let usuarioId = null;
+            let usuarioNome = '';
+
+            async function fazerLogin(email, senha) {
+                const formData = new FormData();
+                formData.append('email', email);
+                formData.append('senha', senha);
+
+                try {
+                    const res = await fetch(`${API_URL}?acao=login`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await res.json();
+
+                    if (data.sucesso) {
+                        usuarioId = data.usuario.id;
+                        usuarioNome = data.usuario.nome;
+                        localStorage.setItem('organizeai_session', JSON.stringify(data.usuario));
+                        atualizarUIUsuario(data.usuario);
+                        carregarTarefas(usuarioId);
+                        alert(`Bem-vindo(a), ${data.usuario.nome}!`);
+                        return true;
+                    } else {
+                        console.error('Erro login:', data.erro);
+                        return false;
+                    }
+                } catch (e) {
+                    console.error('Erro de conexão:', e);
+                    alert('Erro de conexão com o servidor.');
+                    return false;
+                }
+            }
+
+            async function fazerCadastro(nome, email, senha) {
+                const formData = new FormData();
+                formData.append('nome', nome);
+                formData.append('email', email);
+                formData.append('senha', senha);
+
+                try {
+                    const res = await fetch(`${API_URL}?acao=cadastrar`, {
+                        method: 'POST',
+                        body: formData
+                    });
+                    const data = await res.json();
+
+                    if (data.sucesso) {
+                        alert(data.mensagem || 'Cadastro realizado com sucesso!');
+                        return true;
+                    } else {
+                        console.error('Erro cadastro:', data.erro);
+                        alert(data.erro || 'Erro ao cadastrar');
+                        return false;
+                    }
+                } catch (e) {
+                    console.error('Erro de conexão:', e);
+                    alert('Erro de conexão com o servidor.');
+                    return false;
+                }
+            }
+
+            function fazerLogout() {
+                usuarioId = null;
+                usuarioNome = '';
+                localStorage.removeItem('organizeai_session');
+                document.querySelector('.nav-links .btn-primary').style.display = 'inline-flex';
+                document.getElementById('logoutBtn').style.display = 'none';
+                const userSpan = document.getElementById('userNameDisplay');
+                if (userSpan) userSpan.remove();
+                ['todo', 'doing', 'done'].forEach(status => {
+                    document.getElementById(status + 'List').innerHTML = '';
+                    document.getElementById(status + 'Count').textContent = '0';
+                });
+                document.getElementById('taskDone').textContent = '0';
+                document.getElementById('taskDoing').textContent = '0';
+                document.getElementById('taskTotal').textContent = '0';
+                document.getElementById('taskLate').textContent = '0';
+                alert('Logout realizado com sucesso.');
+            }
+
+            function atualizarUIUsuario(usuario) {
+                document.querySelector('.nav-links .btn-primary').style.display = 'none';
+                const logoutBtn = document.getElementById('logoutBtn');
+                logoutBtn.style.display = 'inline-flex';
+                let userSpan = document.getElementById('userNameDisplay');
+                if (!userSpan) {
+                    userSpan = document.createElement('span');
+                    userSpan.id = 'userNameDisplay';
+                    userSpan.style.color = '#2C4A8C';
+                    userSpan.style.fontWeight = '600';
+                    userSpan.style.marginRight = '10px';
+                    logoutBtn.parentNode.insertBefore(userSpan, logoutBtn);
+                }
+                userSpan.textContent = `Olá, ${usuario.nome.split(' ')[0]}`;
+            }
+
+            document.getElementById('logoutBtn').addEventListener('click', fazerLogout);
+
+            // ========================================
+            // TAREFAS (KANBAN)
+            // ========================================
+
+            const taskLists = {
+                todo: document.getElementById('todoList'),
+                doing: document.getElementById('doingList'),
+                done: document.getElementById('doneList')
+            };
+            const counts = {
+                todo: document.getElementById('todoCount'),
+                doing: document.getElementById('doingCount'),
+                done: document.getElementById('doneCount')
+            };
+
+            async function carregarTarefas(usuarioId) {
+                try {
+                    const res = await fetch(`${API_URL}?acao=tarefas&usuario_id=${usuarioId}`);
+                    const data = await res.json();
+                    if (data.sucesso) {
+                        ['todo', 'doing', 'done'].forEach(status => {
+                            taskLists[status].innerHTML = '';
+                            counts[status].textContent = '0';
+                        });
+                        data.tarefas.forEach(tarefa => adicionarTarefaDOM(tarefa));
+                        atualizarMetricas();
+                    } else {
+                        console.error('Erro ao carregar tarefas:', data.erro);
+                    }
+                } catch (e) {
+                    console.error('Erro de conexão:', e);
+                }
+            }
+
+            function adicionarTarefaDOM(tarefa) {
+                const status = tarefa.status || 'todo';
+                const list = taskLists[status];
+                const li = document.createElement('li');
+                li.className = 'task-card';
+                li.dataset.id = tarefa.id;
+                li.dataset.status = status;
+                li.innerHTML = `
+                    <div class="task-card-info">
+                        <span class="task-title">${tarefa.titulo}</span>
+                        <span class="task-priority ${tarefa.prioridade}">${tarefa.prioridade}</span>
+                    </div>
+                    <button class="task-remove" type="button" title="Retirar tarefa">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                li.querySelector('.task-card-info').addEventListener('click', moverTarefa);
+                li.querySelector('.task-remove').addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    retirarTarefa(li);
+                });
+                list.appendChild(li);
+                counts[status].textContent = list.children.length;
+            }
+
+            async function retirarTarefa(task) {
+                if (!usuarioId) { alert('Faça login para retirar tarefas.'); return; }
+                if (!confirm('Tem certeza que deseja retirar esta tarefa do quadro?')) return;
+
+                const id = task.dataset.id;
+                const status = task.dataset.status;
+
+                try {
+                    const formData = new FormData();
+                    formData.append('tarefa_id', id);
+                    const res = await fetch(`${API_URL}?acao=remover_tarefa`, { method: 'POST', body: formData });
+                    const data = await res.json();
+                    if (data.sucesso) {
+                        const list = taskLists[status];
+                        list.removeChild(task);
+                        counts[status].textContent = list.children.length;
+                        atualizarMetricas();
+                    } else {
+                        alert(data.erro || 'Erro ao retirar tarefa.');
+                    }
+                } catch (e) {
+                    alert('Erro de conexão.');
+                }
+            }
+
+            async function moverTarefa() {
+                if (!usuarioId) { alert('Faça login para mover tarefas.'); return; }
+                const task = this.closest('.task-card');
+                const id = task.dataset.id;
+                const currentStatus = task.dataset.status;
+                let nextStatus = currentStatus === 'todo' ? 'doing' : currentStatus === 'doing' ? 'done' : 'todo';
+
+                try {
+                    const formData = new FormData();
+                    formData.append('tarefa_id', id);
+                    formData.append('status', nextStatus);
+                    const res = await fetch(`${API_URL}?acao=mover_tarefa`, { method: 'POST', body: formData });
+                    const data = await res.json();
+                    if (data.sucesso) {
+                        const currentList = taskLists[currentStatus];
+                        currentList.removeChild(task);
+                        counts[currentStatus].textContent = currentList.children.length;
+                        task.dataset.status = nextStatus;
+                        const nextList = taskLists[nextStatus];
+                        nextList.appendChild(task);
+                        counts[nextStatus].textContent = nextList.children.length;
+                        atualizarMetricas();
+                    } else {
+                        alert(data.erro || 'Erro ao mover tarefa.');
+                    }
+                } catch (e) {
+                    alert('Erro de conexão.');
+                }
+            }
+
+            async function adicionarNovaTarefa(status) {
+                if (!usuarioId) { alert('Faça login para adicionar tarefas.'); return; }
+                const titulo = prompt('Digite o título da nova tarefa:');
+                if (!titulo) return;
+                const prioridade = prompt('Prioridade (alta, media, baixa):', 'media');
+
+                const formData = new FormData();
+                formData.append('usuario_id', usuarioId);
+                formData.append('titulo', titulo);
+                formData.append('prioridade', prioridade || 'media');
+                formData.append('status', status);
+
+                try {
+                    const res = await fetch(`${API_URL}?acao=adicionar_tarefa`, { method: 'POST', body: formData });
+                    const data = await res.json();
+                    if (data.sucesso) {
+                        adicionarTarefaDOM(data.tarefa);
+                        atualizarMetricas();
+                    } else {
+                        alert(data.erro || 'Erro ao adicionar tarefa.');
+                    }
+                } catch (e) {
+                    alert('Erro de conexão.');
+                }
+            }
+
+            function atualizarMetricas() {
+                const todo = taskLists.todo.children.length;
+                const doing = taskLists.doing.children.length;
+                const done = taskLists.done.children.length;
+                document.getElementById('taskDone').textContent = done;
+                document.getElementById('taskDoing').textContent = doing;
+                document.getElementById('taskTotal').textContent = todo + doing + done;
+                document.getElementById('taskLate').textContent = Math.floor(Math.random() * 3);
+            }
+
+            document.querySelectorAll('.add-task').forEach(function(btn) {
+                btn.addEventListener('click', function() {
+                    adicionarNovaTarefa(this.dataset.status);
+                });
+            });
+
+            // ========================================
+            // MENU MOBILE
+            // ========================================
+
+            document.getElementById('menuBtn').addEventListener('click', function() {
+                document.getElementById('navLinks').classList.toggle('open');
+                this.querySelector('i').className = document.getElementById('navLinks').classList.contains('open') ?
+                    'fas fa-times' : 'fas fa-bars';
+            });
+            document.querySelectorAll('.nav-links a').forEach(function(link) {
+                link.addEventListener('click', function() {
+                    document.getElementById('navLinks').classList.remove('open');
+                    document.getElementById('menuBtn').querySelector('i').className = 'fas fa-bars';
+                });
+            });
+
+            // ========================================
+            // SMOOTH SCROLL
+            // ========================================
+
+            document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+                anchor.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const target = document.querySelector(targetId);
+                    if (target) {
+                        e.preventDefault();
+                        const headerOffset = 80;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // ========================================
+            // INICIALIZAÇÃO
+            // ========================================
+
+            const session = JSON.parse(localStorage.getItem('organizeai_session'));
+            if (session && session.id) {
+                usuarioId = session.id;
+                usuarioNome = session.nome;
+                atualizarUIUsuario(session);
+                carregarTarefas(usuarioId);
+            }
+
+            console.log('🚀 OrganizeAI - Modais de Login/Cadastro ativos');
+        })();
+    </script>
+
+</body>
+</html>

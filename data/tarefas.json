@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "usuario_id": 1,
+    "titulo": "Revisar apresentação",
+    "prioridade": "alta",
+    "status": "todo"
+  },
+  {
+    "id": 2,
+    "usuario_id": 1,
+    "titulo": "Responder e-mails",
+    "prioridade": "media",
+    "status": "todo"
+  },
+  {
+    "id": 3,
+    "usuario_id": 1,
+    "titulo": "Elaborar relatório",
+    "prioridade": "alta",
+    "status": "doing"
+  },
+  {
+    "id": 4,
+    "usuario_id": 1,
+    "titulo": "Corrigir artefatos",
+    "prioridade": "media",
+    "status": "doing"
+  },
+  {
+    "id": 5,
+    "usuario_id": 1,
+    "titulo": "Enviar proposta",
+    "prioridade": "alta",
+    "status": "done"
+  },
+  {
+    "id": 6,
+    "usuario_id": 2,
+    "titulo": "Organizar arquivos",
+    "prioridade": "baixa",
+    "status": "todo"
+  },
+  {
+    "id": 7,
+    "usuario_id": 2,
+    "titulo": "Atualizar site",
+    "prioridade": "media",
+    "status": "done"
+  },
+  {
+    "id": 8,
+    "usuario_id": 4,
+    "titulo": "Projeto de historia",
+    "prioridade": "media",
+    "status": "todo"
+  }
+]
